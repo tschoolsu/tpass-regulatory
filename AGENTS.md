@@ -24,7 +24,7 @@
 - 套件管理一律 **pnpm**（`pnpm add` / `pnpm install`），不要用 npm/yarn，不要生出
   `package-lock.json`。
 - `pnpm dev` / `pnpm build` / `pnpm lint`（`oxlint`）/ `pnpm exec tsc --noEmit`。
-- UI 走 Tailwind v4 + **`tpass-ui`**（`github:tschoolsu/tpass-ui#v1.0.0`，釘 tag、不用 `#main`）。
+- UI 走 Tailwind v4 + **`tpass-ui`**（`github:tschoolsu/tpass-ui#v1.1.0`，釘 tag、不用 `#main`）。
   按鈕/輸入框/卡片/badge 改去 `tpass-ui` 改，不要在這裡復活一份手刻 primitives。
   `src/index.css` 只留兩類東西：全站 reset、以及 markdown pipeline 在 runtime 產生的
   HTML 才需要的樣式（`.prose-md` / `.callout`）跟遞迴的樹狀導覽 / 麵包屑
