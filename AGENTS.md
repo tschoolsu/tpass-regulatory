@@ -1,12 +1,10 @@
+共通規則（auth、UI、指令、DB 紅線）見 ../AGENTS.md，先讀它。
+
 # tpass-regulatory（法規系統）
 
-## 生態系地圖在上層
+本 repo 是 tpass 生態系的一個服務（id：`law`），公開網域 `law.tschoolsu.org`。
 
-本 repo 是 **tpass 生態系**的一個服務（id：`law`），公開網域 `law.tschoolsu.org`。
-整個生態系的地圖、跨服務規範、`services.json` 註冊表、`tpass` CLI 與部署流程，
-都在上層 **tpass-ops** repo 的 `AGENTS.md` 與 `docs/`。動跨服務的東西前先讀那邊。
-
-## 這個服務跟其他六個消費端不一樣
+## 這個服務跟其他消費端不一樣
 
 - **不是 Next.js**，是 Vite + React 19 的純前端 SPA。沒有 `node_modules/next`，
   「Next.js 版本可能跟你的訓練資料不同」那套警告不適用這裡。
@@ -21,10 +19,8 @@
 
 ## 開發
 
-- 套件管理一律 **pnpm**（`pnpm add` / `pnpm install`），不要用 npm/yarn，不要生出
-  `package-lock.json`。
-- `pnpm dev` / `pnpm build` / `pnpm lint`（`oxlint`）/ `pnpm exec tsc --noEmit`。
-- UI 走 Tailwind v4 + **`tpass-ui`**（`github:tschoolsu/tpass-ui#v1.1.0`，釘 tag、不用 `#main`）。
+- `pnpm lint` 是 oxlint。
+- UI 走 Tailwind v4 + **`tpass-ui`**（`github:tschoolsu/tpass-ui#v1.0.0`，釘 tag、不用 `#main`）。
   按鈕/輸入框/卡片/badge 改去 `tpass-ui` 改，不要在這裡復活一份手刻 primitives。
   `src/index.css` 只留兩類東西：全站 reset、以及 markdown pipeline 在 runtime 產生的
   HTML 才需要的樣式（`.prose-md` / `.callout`）跟遞迴的樹狀導覽 / 麵包屑
